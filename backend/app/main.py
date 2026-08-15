@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from backend.app.routers import dashboard
 
 app = FastAPI(
     title="E-Commerce Command Center API",
@@ -41,3 +42,6 @@ def demo_dashboard():
         "revenue": 42500,
         "net_profit": 14300
     }
+
+
+app.include_router(dashboard.router)
