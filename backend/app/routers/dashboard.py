@@ -11,20 +11,10 @@ from backend.app.services.analytics import (
     calculate_order_profit,
     calculate_rate
 )
-from app import models
-
-from app.services.analytics import (
-    calculate_order_profit,
-    calculate_rate
-)
-
-
 router = APIRouter(
     prefix="/dashboard",
     tags=["Dashboard"]
 )
-
-
 @router.get("/")
 def dashboard(
     db: Session = Depends(get_db)
