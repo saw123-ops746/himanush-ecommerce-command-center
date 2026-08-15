@@ -3,213 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>E-Commerce Command Center</title>
-
+    <title>Command Center • Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<div class="layout">
-
-    <!-- SIDEBAR -->
+<div class="app-shell">
     <aside class="sidebar">
-
-        <h2 class="logo">
-            Command Center
-        </h2>
-
-        <nav>
-
-            <a href="index.html" class="active">
-                Dashboard
-            </a>
-
-            <a href="orders.html">
-                Orders
-            </a>
-
-            <a href="add-order.html">
-                Add Order
-            </a>
-
-        </nav>
-
-    </aside>
-
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <div class="topbar">
-
+        <div class="brand">
+            <div class="brand-mark">CC</div>
             <div>
-                <h1>Seller Dashboard</h1>
-
-                <p>
-                    Track your orders and business performance
-                </p>
+                <strong>Command Center</strong>
+                <span>Seller Intelligence</span>
             </div>
-
-            <a
-                href="add-order.html"
-                class="primary-btn"
-            >
-                + Add Order
-            </a>
-
         </div>
 
+        <div class="workspace">
+            <span class="eyebrow">WORKSPACE</span>
+            <span class="workspace-name">E-Commerce Ops</span>
+        </div>
 
-        <!-- DASHBOARD CARDS -->
+        <nav class="nav">
+            <a class="nav-link active" href="index.html">
+                <span class="nav-icon">⌂</span><span>Dashboard</span>
+            </a>
+            <a class="nav-link" href="orders.html">
+                <span class="nav-icon">▤</span><span>Orders</span>
+            </a>
+            <a class="nav-link" href="add-order.html">
+                <span class="nav-icon">＋</span><span>Add Order</span>
+            </a>
+        </nav>
 
-        <section class="cards">
-
-            <div class="card">
-
-                <h3>
-                    Total Orders
-                </h3>
-
-                <p id="totalOrders">
-                    0
-                </p>
-
+        <div class="sidebar-bottom">
+            <div class="status-online"><span></span> Demo mode active</div>
+            <div class="mini-profile">
+                <div class="avatar">A</div>
+                <div><strong>Admin</strong><small>Seller account</small></div>
             </div>
+        </div>
+    </aside>
 
-
-            <div class="card">
-
-                <h3>
-                    Delivered
-                </h3>
-
-                <p id="delivered">
-                    0
-                </p>
-
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">OVERVIEW</span>
+                <h1>Good afternoon, Seller 👋</h1>
+                <p>Here’s what’s happening with your orders today.</p>
             </div>
+            <a href="add-order.html" class="primary-btn">＋ New Order</a>
+        </header>
 
-
-            <div class="card">
-
-                <h3>
-                    Returned
-                </h3>
-
-                <p id="returned">
-                    0
-                </p>
-
+        <section class="hero-strip">
+            <div>
+                <span class="hero-label">OPERATIONS SNAPSHOT</span>
+                <h2>Stay ahead of every order.</h2>
+                <p>Track fulfillment, revenue and delivery outcomes from one place.</p>
             </div>
-
-
-            <div class="card">
-
-                <h3>
-                    RTO
-                </h3>
-
-                <p id="rto">
-                    0
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <h3>
-                    Cancelled
-                </h3>
-
-                <p id="cancelled">
-                    0
-                </p>
-
-            </div>
-
-
-            <div class="card">
-
-                <h3>
-                    Revenue
-                </h3>
-
-                <p id="revenue">
-                    ₹0
-                </p>
-
-            </div>
-
-
-            <div class="card profit-card">
-
-                <h3>
-                    Net Profit
-                </h3>
-
-                <p id="netProfit">
-                    ₹0
-                </p>
-
-            </div>
-
+            <div class="hero-orb">↗</div>
         </section>
 
+        <section class="metrics-grid">
+            <article class="metric-card featured">
+                <div class="metric-top"><span>Total Orders</span><span class="metric-icon">▤</span></div>
+                <strong id="totalOrders">0</strong>
+                <small><b>All orders</b> in your workspace</small>
+            </article>
 
-        <!-- RECENT ORDERS -->
+            <article class="metric-card">
+                <div class="metric-top"><span>Revenue</span><span class="metric-icon">₹</span></div>
+                <strong id="revenue">₹0</strong>
+                <small>From delivered orders</small>
+            </article>
 
-        <section class="table-section">
+            <article class="metric-card">
+                <div class="metric-top"><span>Net Profit</span><span class="metric-icon">↗</span></div>
+                <strong class="profit-text" id="netProfit">₹0</strong>
+                <small>After operating costs</small>
+            </article>
 
-            <div class="section-header">
+            <article class="metric-card">
+                <div class="metric-top"><span>Delivered</span><span class="metric-icon">✓</span></div>
+                <strong id="delivered">0</strong>
+                <small>Successfully completed</small>
+            </article>
+        </section>
 
-                <h2>
-                    Recent Orders
-                </h2>
+        <section class="insight-grid">
+            <article class="panel status-panel">
+                <div class="panel-heading">
+                    <div><span class="eyebrow">FULFILLMENT</span><h2>Order health</h2></div>
+                    <a href="orders.html" class="text-link">View orders →</a>
+                </div>
+                <div class="health-list">
+                    <div class="health-row"><div><span class="dot delivered"></span>Delivered</div><strong id="healthDelivered">0</strong></div>
+                    <div class="health-row"><div><span class="dot shipped"></span>Shipped</div><strong id="healthShipped">0</strong></div>
+                    <div class="health-row"><div><span class="dot returned"></span>Returned</div><strong id="healthReturned">0</strong></div>
+                    <div class="health-row"><div><span class="dot rto"></span>RTO</div><strong id="healthRto">0</strong></div>
+                    <div class="health-row"><div><span class="dot cancelled"></span>Cancelled</div><strong id="healthCancelled">0</strong></div>
+                </div>
+            </article>
 
-                <a href="orders.html">
-                    View All
-                </a>
+            <article class="panel performance-panel">
+                <div class="panel-heading">
+                    <div><span class="eyebrow">PERFORMANCE</span><h2>Order distribution</h2></div>
+                    <span class="live-pill"><span></span> Live demo</span>
+                </div>
+                <div class="bar-chart" id="barChart"></div>
+                <div class="chart-legend"><span>Delivered</span><span>Shipped</span><span>Returned</span><span>RTO</span></div>
+            </article>
+        </section>
 
+        <section class="panel recent-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">LATEST ACTIVITY</span><h2>Recent orders</h2></div>
+                <a href="orders.html" class="text-link">View all →</a>
             </div>
-
-
-            <div class="table-container">
-
+            <div class="table-wrap">
                 <table>
-
                     <thead>
-
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Customer</th>
-                        <th>Product</th>
-                        <th>Status</th>
-                        <th>Amount</th>
-                        <th>Profit/Loss</th>
-                    </tr>
-
+                        <tr><th>Order</th><th>Customer</th><th>Product</th><th>Status</th><th>Amount</th><th>Profit/Loss</th></tr>
                     </thead>
-
-
-                    <tbody id="recentOrdersBody">
-
-                    </tbody>
-
+                    <tbody id="recentOrdersBody"></tbody>
                 </table>
-
             </div>
-
         </section>
-
     </main>
-
 </div>
-
-
 <script src="script.js"></script>
-
 </body>
 </html>

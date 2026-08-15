@@ -1,286 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Add Order
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center • New Order</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
-
-
-<div class="layout">
-
-    <!-- SIDEBAR -->
-
+<div class="app-shell">
     <aside class="sidebar">
-
-        <h2 class="logo">
-            Command Center
-        </h2>
-
-        <nav>
-
-            <a href="index.html">
-                Dashboard
-            </a>
-
-            <a href="orders.html">
-                Orders
-            </a>
-
-            <a
-                href="add-order.html"
-                class="active"
-            >
-                Add Order
-            </a>
-
+        <div class="brand"><div class="brand-mark">CC</div><div><strong>Command Center</strong><span>Seller Intelligence</span></div></div>
+        <div class="workspace"><span class="eyebrow">WORKSPACE</span><span class="workspace-name">E-Commerce Ops</span></div>
+        <nav class="nav">
+            <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+            <a class="nav-link" href="orders.html"><span class="nav-icon">▤</span><span>Orders</span></a>
+            <a class="nav-link active" href="add-order.html"><span class="nav-icon">＋</span><span>Add Order</span></a>
         </nav>
-
+        <div class="sidebar-bottom">
+            <div class="status-online"><span></span> Demo mode active</div>
+            <div class="mini-profile"><div class="avatar">A</div><div><strong>Admin</strong><small>Seller account</small></div></div>
+        </div>
     </aside>
 
-
     <main class="main-content">
+        <header class="topbar">
+            <div><span class="eyebrow">ORDER MANAGEMENT</span><h1>Create an order</h1><p>Add a new sale and preview its economics before saving.</p></div>
+            <a href="orders.html" class="secondary-btn">← Back to Orders</a>
+        </header>
 
-        <div class="topbar">
+        <div class="form-layout">
+            <section class="panel form-panel">
+                <form id="orderForm">
+                    <div class="form-section">
+                        <div class="form-section-title"><span class="step-number">01</span><div><h2>Order details</h2><p>Identify the customer and product.</p></div></div>
+                        <div class="form-grid">
+                            <label class="field"><span>Order Number</span><input type="text" id="orderNumber" placeholder="ORD104" required></label>
+                            <label class="field"><span>Customer Name</span><input type="text" id="customerName" placeholder="Rahul Sharma" required></label>
+                            <label class="field full"><span>Product Name</span><input type="text" id="productName" placeholder="Wireless Headphones" required></label>
+                        </div>
+                    </div>
 
-            <div>
+                    <div class="form-section">
+                        <div class="form-section-title"><span class="step-number">02</span><div><h2>Order economics</h2><p>Enter the costs and selling price.</p></div></div>
+                        <div class="form-grid">
+                            <label class="field"><span>Product Cost <em>₹</em></span><input type="number" id="productCost" min="0" placeholder="1000" required></label>
+                            <label class="field"><span>Selling Price <em>₹</em></span><input type="number" id="sellingPrice" min="0" placeholder="2000" required></label>
+                            <label class="field"><span>Shipping Cost <em>₹</em></span><input type="number" id="shippingCost" min="0" value="0"></label>
+                            <label class="field"><span>RTO Cost <em>₹</em></span><input type="number" id="rtoCost" min="0" value="0"></label>
+                            <label class="field"><span>Other Cost <em>₹</em></span><input type="number" id="otherCost" min="0" value="0"></label>
+                            <label class="field"><span>Status</span>
+                                <select id="orderStatus">
+                                    <option value="ORDERED">Ordered</option><option value="PICKED_UP">Picked Up</option><option value="SHIPPED">Shipped</option><option value="DELIVERED">Delivered</option><option value="RETURNED">Returned</option><option value="RTO">RTO</option><option value="CANCELLED">Cancelled</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
 
-                <h1>
-                    Add New Order
-                </h1>
+                    <div class="form-actions">
+                        <a href="orders.html" class="secondary-btn">Cancel</a>
+                        <button type="submit" class="primary-btn">Create Order →</button>
+                    </div>
+                    <p id="formMessage" class="form-message"></p>
+                </form>
+            </section>
 
-                <p>
-                    Enter order information
-                </p>
-
-            </div>
-
+            <aside class="preview-card">
+                <span class="eyebrow">LIVE PREVIEW</span>
+                <h2>Order economics</h2>
+                <p>See the expected result while you enter the order.</p>
+                <div class="preview-total"><span>Estimated profit</span><strong id="previewProfit">₹0</strong></div>
+                <div class="preview-row"><span>Selling price</span><strong id="previewSelling">₹0</strong></div>
+                <div class="preview-row"><span>Product cost</span><strong id="previewCost">₹0</strong></div>
+                <div class="preview-row"><span>Shipping + other</span><strong id="previewExtra">₹0</strong></div>
+                <div class="preview-note">Profit is calculated using the same status-based logic used by the current demo frontend.</div>
+            </aside>
         </div>
-
-
-        <div class="form-card">
-
-            <form id="orderForm">
-
-
-                <div class="form-grid">
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Order Number
-                        </label>
-
-                        <input
-                            type="text"
-                            id="orderNumber"
-                            placeholder="ORD101"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Customer Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="customerName"
-                            placeholder="Rahul Sharma"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Product Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="productName"
-                            placeholder="Running Shoes"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Product Cost
-                        </label>
-
-                        <input
-                            type="number"
-                            id="productCost"
-                            placeholder="1000"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Selling Price
-                        </label>
-
-                        <input
-                            type="number"
-                            id="sellingPrice"
-                            placeholder="2000"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Shipping Cost
-                        </label>
-
-                        <input
-                            type="number"
-                            id="shippingCost"
-                            placeholder="100"
-                            value="0"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            RTO Cost
-                        </label>
-
-                        <input
-                            type="number"
-                            id="rtoCost"
-                            placeholder="0"
-                            value="0"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Other Cost
-                        </label>
-
-                        <input
-                            type="number"
-                            id="otherCost"
-                            placeholder="0"
-                            value="0"
-                        >
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label>
-                            Status
-                        </label>
-
-                        <select id="orderStatus">
-
-                            <option value="ORDERED">
-                                Ordered
-                            </option>
-
-                            <option value="PICKED_UP">
-                                Picked Up
-                            </option>
-
-                            <option value="SHIPPED">
-                                Shipped
-                            </option>
-
-                            <option value="DELIVERED">
-                                Delivered
-                            </option>
-
-                            <option value="RETURNED">
-                                Returned
-                            </option>
-
-                            <option value="RTO">
-                                RTO
-                            </option>
-
-                            <option value="CANCELLED">
-                                Cancelled
-                            </option>
-
-                        </select>
-
-                    </div>
-
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="primary-btn submit-btn"
-                >
-                    Create Order
-                </button>
-
-
-                <p
-                    id="formMessage"
-                    class="form-message"
-                ></p>
-
-
-            </form>
-
-        </div>
-
     </main>
-
 </div>
-
-
 <script src="script.js"></script>
-
-
 </body>
 </html>

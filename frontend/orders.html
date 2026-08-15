@@ -1,157 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        Orders
-    </title>
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center • Orders</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
-
-
-<div class="layout">
-
-
+<div class="app-shell">
     <aside class="sidebar">
-
-        <h2 class="logo">
-            Command Center
-        </h2>
-
-        <nav>
-
-            <a href="index.html">
-                Dashboard
-            </a>
-
-            <a
-                href="orders.html"
-                class="active"
-            >
-                Orders
-            </a>
-
-            <a href="add-order.html">
-                Add Order
-            </a>
-
+        <div class="brand"><div class="brand-mark">CC</div><div><strong>Command Center</strong><span>Seller Intelligence</span></div></div>
+        <div class="workspace"><span class="eyebrow">WORKSPACE</span><span class="workspace-name">E-Commerce Ops</span></div>
+        <nav class="nav">
+            <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+            <a class="nav-link active" href="orders.html"><span class="nav-icon">▤</span><span>Orders</span></a>
+            <a class="nav-link" href="add-order.html"><span class="nav-icon">＋</span><span>Add Order</span></a>
         </nav>
-
+        <div class="sidebar-bottom">
+            <div class="status-online"><span></span> Demo mode active</div>
+            <div class="mini-profile"><div class="avatar">A</div><div><strong>Admin</strong><small>Seller account</small></div></div>
+        </div>
     </aside>
 
-
     <main class="main-content">
+        <header class="topbar">
+            <div><span class="eyebrow">OPERATIONS</span><h1>Orders</h1><p>Monitor and update every order in your pipeline.</p></div>
+            <a href="add-order.html" class="primary-btn">＋ New Order</a>
+        </header>
 
-
-        <div class="topbar">
-
-            <div>
-
-                <h1>
-                    Orders
-                </h1>
-
-                <p>
-                    Manage all seller orders
-                </p>
-
-            </div>
-
-
-            <a
-                href="add-order.html"
-                class="primary-btn"
-            >
-                + Add Order
-            </a>
-
-        </div>
-
-
-        <section class="table-section">
-
-
-            <div class="table-container">
-
-
-                <table>
-
-
-                    <thead>
-
-                    <tr>
-
-                        <th>
-                            Order ID
-                        </th>
-
-                        <th>
-                            Customer
-                        </th>
-
-                        <th>
-                            Product
-                        </th>
-
-                        <th>
-                            Amount
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Profit/Loss
-                        </th>
-
-                        <th>
-                            Action
-                        </th>
-
-                    </tr>
-
-                    </thead>
-
-
-                    <tbody id="ordersBody">
-
-                    </tbody>
-
-
-                </table>
-
-
-            </div>
-
-
+        <section class="orders-toolbar panel">
+            <div class="search-box"><span>⌕</span><input id="orderSearch" type="search" placeholder="Search order, customer or product..."></div>
+            <select id="statusFilter" class="filter-select">
+                <option value="ALL">All statuses</option>
+                <option value="ORDERED">Ordered</option>
+                <option value="PICKED_UP">Picked Up</option>
+                <option value="SHIPPED">Shipped</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="RETURNED">Returned</option>
+                <option value="RTO">RTO</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
         </section>
 
+        <section class="orders-summary">
+            <div class="mini-stat"><span>Orders</span><strong id="ordersCount">0</strong></div>
+            <div class="mini-stat"><span>Delivered</span><strong id="ordersDelivered">0</strong></div>
+            <div class="mini-stat"><span>RTO</span><strong id="ordersRto">0</strong></div>
+            <div class="mini-stat"><span>Profit</span><strong id="ordersProfit">₹0</strong></div>
+        </section>
 
+        <section class="panel orders-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">ORDER LEDGER</span><h2>All orders</h2></div>
+                <span class="count-pill" id="visibleCount">0 records</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Profit/Loss</th><th>Update</th></tr></thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>No matching orders</h3><p>Try a different search or status filter.</p></div>
+        </section>
     </main>
-
-
 </div>
-
-
 <script src="script.js"></script>
-
-
 </body>
 </html>
